@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аналітика моделі</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Аналітика моделі</h1>
+  <nav><a href="/">Прогноз</a><a href="analytics.html" class="on">Аналітика</a></nav>
+</header>
+<main style="max-width:1100px;margin:auto;padding:20px">
+  <section class="card"><h2>Порівняння моделей (тестова вибірка)</h2><div id="tbl">Завантаження…</div></section>
+  <section class="card" style="margin-top:16px"><h2>Графіки</h2>
+    <div class="imgs">
+      <img src="/fig/models_compare.png" alt="">
+      <img src="/fig/importance.png" alt="">
+      <img src="/fig/pred_vs_true.png" alt="">
+      <img src="/fig/residuals.png" alt="">
+    </div>
+  </section>
+</main>
+<script>
+const f0 = (x) => Math.round(x).toLocaleString("uk-UA");
+fetch("/api/analytics").then((r) => r.json()).then(({ metrics: m }) => {
+  if (!m) { document.getElementById("tbl").textContent = "Спершу виконайте scripts/train.py"; return; }
+  let h = "<table><tr><th>Модель</th><th>MAE, $</th><th>RMSE, $</th><th>R²</th><th>MAPE</th></tr>";
+  for (const [n, v] of Object.entries(m.models))
+    h += `<tr><td>${n}</td><td>${f0(v.mae_usd)}</td><td>${f0(v.rmse_usd)}</td><td>${v.r2.toFixed(3)}</td><td>${(100 * v.mape).toFixed(1)} %</td></tr>`;
+  document.getElementById("tbl").innerHTML = h + "</table>";
+});
+</script>
+</body>
+</html>

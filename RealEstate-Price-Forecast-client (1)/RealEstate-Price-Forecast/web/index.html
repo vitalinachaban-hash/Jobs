@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогноз цін на нерухомість</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Прогнозування ціни на нерухомість</h1>
+  <nav><a href="/" class="on">Прогноз</a><a href="analytics.html">Аналітика</a></nav>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>Параметри кварталу</h2>
+    <form id="form"></form>
+    <button id="go" type="button">Спрогнозувати</button>
+    <p class="hint">Дані: перепис Каліфорнії 1990 р. Ціна — медіанна вартість житла в кварталі.</p>
+  </section>
+  <section class="card" id="result" hidden>
+    <h2>Результат</h2>
+    <div class="price" id="price"></div>
+    <div class="range" id="range"></div>
+    <h3>Що вплинуло на ціну</h3>
+    <div id="bars"></div>
+    <h3>Пояснення (LLM)</h3>
+    <div id="explain" class="explain">…</div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
